@@ -15,233 +15,660 @@ export const AETERNUM_VAULT_ABI = [
   {
     "type": "constructor",
     "inputs": [
-      { "name": "minInactivityPeriod_", "type": "uint256", "internalType": "uint256" },
-      { "name": "maxInactivityPeriod_", "type": "uint256", "internalType": "uint256" },
-      { "name": "maxRecoveryAttempts_",  "type": "uint8",   "internalType": "uint8"   }
+      {
+        "name": "minInactivityPeriod_",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "maxInactivityPeriod_",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "maxRecoveryAttempts_",
+        "type": "uint8",
+        "internalType": "uint8"
+      }
     ],
     "stateMutability": "nonpayable"
   },
-  { "type": "receive", "stateMutability": "payable" },
   {
-    "type": "function", "name": "MAX_INACTIVITY_PERIOD",
-    "inputs": [], "outputs": [{ "name": "", "type": "uint256", "internalType": "uint256" }],
-    "stateMutability": "view"
+    "type": "receive",
+    "stateMutability": "payable"
   },
   {
-    "type": "function", "name": "MAX_RECOVERY_ATTEMPTS",
-    "inputs": [], "outputs": [{ "name": "", "type": "uint8", "internalType": "uint8" }],
-    "stateMutability": "view"
-  },
-  {
-    "type": "function", "name": "MIN_INACTIVITY_PERIOD",
-    "inputs": [], "outputs": [{ "name": "", "type": "uint256", "internalType": "uint256" }],
-    "stateMutability": "view"
-  },
-  {
-    "type": "function", "name": "cancelRecovery",
-    "inputs": [], "outputs": [], "stateMutability": "nonpayable"
-  },
-  {
-    "type": "function", "name": "deposit",
-    "inputs": [], "outputs": [], "stateMutability": "payable"
-  },
-  {
-    "type": "function", "name": "getRecoveryConfig",
-    "inputs": [{ "name": "wallet", "type": "address", "internalType": "address" }],
+    "type": "function",
+    "name": "MAX_INACTIVITY_PERIOD",
+    "inputs": [],
     "outputs": [
       {
-        "name": "", "type": "tuple", "internalType": "struct IAeternumVault.RecoveryConfig",
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "MAX_RECOVERY_ATTEMPTS",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint8",
+        "internalType": "uint8"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "MIN_INACTIVITY_PERIOD",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "cancelRecovery",
+    "inputs": [],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "deposit",
+    "inputs": [],
+    "outputs": [],
+    "stateMutability": "payable"
+  },
+  {
+    "type": "function",
+    "name": "getRecoveryConfig",
+    "inputs": [
+      {
+        "name": "wallet",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "tuple",
+        "internalType": "struct IAeternumVault.RecoveryConfig",
         "components": [
-          { "name": "backupAddress",          "type": "address", "internalType": "address" },
-          { "name": "inactivityPeriod",        "type": "uint256", "internalType": "uint256" },
-          { "name": "lastActivity",            "type": "uint256", "internalType": "uint256" },
-          { "name": "balance",                 "type": "uint256", "internalType": "uint256" },
-          { "name": "isActive",                "type": "bool",    "internalType": "bool"    },
-          { "name": "failedRecoveryAttempts",  "type": "uint8",   "internalType": "uint8"   },
-          { "name": "isAbandoned",             "type": "bool",    "internalType": "bool"    }
+          {
+            "name": "backupAddress",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "inactivityPeriod",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "lastActivity",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "balance",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "isActive",
+            "type": "bool",
+            "internalType": "bool"
+          },
+          {
+            "name": "failedRecoveryAttempts",
+            "type": "uint8",
+            "internalType": "uint8"
+          },
+          {
+            "name": "isAbandoned",
+            "type": "bool",
+            "internalType": "bool"
+          }
         ]
       }
     ],
     "stateMutability": "view"
   },
   {
-    "type": "function", "name": "getRegisteredWallets",
+    "type": "function",
+    "name": "getRegisteredWallets",
     "inputs": [
-      { "name": "start", "type": "uint256", "internalType": "uint256" },
-      { "name": "end",   "type": "uint256", "internalType": "uint256" }
+      {
+        "name": "start",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "end",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
     ],
-    "outputs": [{ "name": "", "type": "address[]", "internalType": "address[]" }],
-    "stateMutability": "view"
-  },
-  {
-    "type": "function", "name": "getTimeUntilRecovery",
-    "inputs": [{ "name": "wallet", "type": "address", "internalType": "address" }],
-    "outputs": [{ "name": "", "type": "uint256", "internalType": "uint256" }],
-    "stateMutability": "view"
-  },
-  {
-    "type": "function", "name": "getTotalRegistered",
-    "inputs": [], "outputs": [{ "name": "", "type": "uint256", "internalType": "uint256" }],
-    "stateMutability": "view"
-  },
-  {
-    "type": "function", "name": "getTriggerableVaultsBatch",
-    "inputs": [
-      { "name": "startIndex", "type": "uint256", "internalType": "uint256" },
-      { "name": "batchSize",  "type": "uint256", "internalType": "uint256" }
+    "outputs": [
+      {
+        "name": "",
+        "type": "address[]",
+        "internalType": "address[]"
+      }
     ],
-    "outputs": [{ "name": "triggerable", "type": "address[]", "internalType": "address[]" }],
     "stateMutability": "view"
   },
   {
-    "type": "function", "name": "isBackupAbandoned",
-    "inputs": [{ "name": "backup", "type": "address", "internalType": "address" }],
-    "outputs": [{ "name": "", "type": "bool", "internalType": "bool" }],
-    "stateMutability": "view"
-  },
-  {
-    "type": "function", "name": "isRecoveryDue",
-    "inputs": [{ "name": "wallet", "type": "address", "internalType": "address" }],
-    "outputs": [{ "name": "", "type": "bool", "internalType": "bool" }],
-    "stateMutability": "view"
-  },
-  {
-    "type": "function", "name": "isRegistered",
-    "inputs": [{ "name": "wallet", "type": "address", "internalType": "address" }],
-    "outputs": [{ "name": "", "type": "bool", "internalType": "bool" }],
-    "stateMutability": "view"
-  },
-  {
-    "type": "function", "name": "ping",
-    "inputs": [], "outputs": [], "stateMutability": "nonpayable"
-  },
-  {
-    "type": "function", "name": "register",
+    "type": "function",
+    "name": "getTimeUntilRecovery",
     "inputs": [
-      { "name": "backupAddress",   "type": "address", "internalType": "address" },
-      { "name": "inactivityPeriod","type": "uint256", "internalType": "uint256" }
+      {
+        "name": "wallet",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    "outputs": [], "stateMutability": "payable"
-  },
-  {
-    "type": "function", "name": "send",
-    "inputs": [
-      { "name": "to",     "type": "address", "internalType": "address" },
-      { "name": "amount", "type": "uint256", "internalType": "uint256" }
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
     ],
-    "outputs": [], "stateMutability": "nonpayable"
+    "stateMutability": "view"
   },
   {
-    "type": "function", "name": "triggerRecovery",
-    "inputs": [{ "name": "wallet", "type": "address", "internalType": "address" }],
-    "outputs": [], "stateMutability": "nonpayable"
+    "type": "function",
+    "name": "getTotalRegistered",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
   },
   {
-    "type": "function", "name": "updateBackupAddress",
-    "inputs": [{ "name": "newBackupAddress", "type": "address", "internalType": "address" }],
-    "outputs": [], "stateMutability": "nonpayable"
-  },
-  {
-    "type": "function", "name": "updateInactivityPeriod",
-    "inputs": [{ "name": "newPeriod", "type": "uint256", "internalType": "uint256" }],
-    "outputs": [], "stateMutability": "nonpayable"
-  },
-  {
-    "type": "function", "name": "withdrawAll",
-    "inputs": [], "outputs": [], "stateMutability": "nonpayable"
-  },
-  {
-    "type": "event", "name": "ActivityPinged",
+    "type": "function",
+    "name": "getTriggerableVaultsBatch",
     "inputs": [
-      { "name": "wallet",    "type": "address", "indexed": true,  "internalType": "address" },
-      { "name": "timestamp", "type": "uint256", "indexed": false, "internalType": "uint256" }
-    ], "anonymous": false
+      {
+        "name": "startIndex",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "batchSize",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "triggerable",
+        "type": "address[]",
+        "internalType": "address[]"
+      }
+    ],
+    "stateMutability": "view"
   },
   {
-    "type": "event", "name": "BackupAddressUpdated",
+    "type": "function",
+    "name": "isBackupAbandoned",
     "inputs": [
-      { "name": "wallet",           "type": "address", "indexed": true,  "internalType": "address" },
-      { "name": "newBackupAddress", "type": "address", "indexed": true,  "internalType": "address" }
-    ], "anonymous": false
+      {
+        "name": "backup",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool",
+        "internalType": "bool"
+      }
+    ],
+    "stateMutability": "view"
   },
   {
-    "type": "event", "name": "Deposited",
+    "type": "function",
+    "name": "isRecoveryDue",
     "inputs": [
-      { "name": "wallet", "type": "address", "indexed": true,  "internalType": "address" },
-      { "name": "amount", "type": "uint256", "indexed": false, "internalType": "uint256" }
-    ], "anonymous": false
+      {
+        "name": "wallet",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool",
+        "internalType": "bool"
+      }
+    ],
+    "stateMutability": "view"
   },
   {
-    "type": "event", "name": "InactivityPeriodUpdated",
+    "type": "function",
+    "name": "isRegistered",
     "inputs": [
-      { "name": "wallet",    "type": "address", "indexed": true,  "internalType": "address" },
-      { "name": "newPeriod", "type": "uint256", "indexed": false, "internalType": "uint256" }
-    ], "anonymous": false
+      {
+        "name": "wallet",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool",
+        "internalType": "bool"
+      }
+    ],
+    "stateMutability": "view"
   },
   {
-    "type": "event", "name": "RecoveryAbandoned",
-    "inputs": [
-      { "name": "wallet",        "type": "address", "indexed": true,  "internalType": "address" },
-      { "name": "backupAddress", "type": "address", "indexed": true,  "internalType": "address" },
-      { "name": "balance",       "type": "uint256", "indexed": false, "internalType": "uint256" }
-    ], "anonymous": false
+    "type": "function",
+    "name": "ping",
+    "inputs": [],
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
-    "type": "event", "name": "RecoveryCancelled",
+    "type": "function",
+    "name": "register",
     "inputs": [
-      { "name": "wallet",       "type": "address", "indexed": true,  "internalType": "address" },
-      { "name": "refundAmount", "type": "uint256", "indexed": false, "internalType": "uint256" }
-    ], "anonymous": false
+      {
+        "name": "backupAddress",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "inactivityPeriod",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "payable"
   },
   {
-    "type": "event", "name": "RecoveryExecuted",
+    "type": "function",
+    "name": "send",
     "inputs": [
-      { "name": "wallet",        "type": "address", "indexed": true,  "internalType": "address" },
-      { "name": "backupAddress", "type": "address", "indexed": true,  "internalType": "address" },
-      { "name": "amount",        "type": "uint256", "indexed": false, "internalType": "uint256" }
-    ], "anonymous": false
+      {
+        "name": "to",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "amount",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
-    "type": "event", "name": "RecoveryFailed",
+    "type": "function",
+    "name": "triggerRecovery",
     "inputs": [
-      { "name": "wallet",        "type": "address", "indexed": true,  "internalType": "address" },
-      { "name": "backupAddress", "type": "address", "indexed": true,  "internalType": "address" },
-      { "name": "amount",        "type": "uint256", "indexed": false, "internalType": "uint256" }
-    ], "anonymous": false
+      {
+        "name": "wallet",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
-    "type": "event", "name": "RecoveryRegistered",
+    "type": "function",
+    "name": "updateBackupAddress",
     "inputs": [
-      { "name": "wallet",          "type": "address", "indexed": true,  "internalType": "address" },
-      { "name": "backupAddress",   "type": "address", "indexed": true,  "internalType": "address" },
-      { "name": "inactivityPeriod","type": "uint256", "indexed": false, "internalType": "uint256" }
-    ], "anonymous": false
+      {
+        "name": "newBackupAddress",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
-    "type": "event", "name": "Sent",
+    "type": "function",
+    "name": "updateInactivityPeriod",
     "inputs": [
-      { "name": "wallet", "type": "address", "indexed": true,  "internalType": "address" },
-      { "name": "to",     "type": "address", "indexed": true,  "internalType": "address" },
-      { "name": "amount", "type": "uint256", "indexed": false, "internalType": "uint256" }
-    ], "anonymous": false
+      {
+        "name": "newPeriod",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
-    "type": "event", "name": "Withdrawn",
-    "inputs": [
-      { "name": "wallet", "type": "address", "indexed": true,  "internalType": "address" },
-      { "name": "amount", "type": "uint256", "indexed": false, "internalType": "uint256" }
-    ], "anonymous": false
+    "type": "function",
+    "name": "withdrawAll",
+    "inputs": [],
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
-  { "type": "error", "name": "AeternumVault__AlreadyRegistered",        "inputs": [] },
-  { "type": "error", "name": "AeternumVault__DirectTransferNotAllowed", "inputs": [] },
-  { "type": "error", "name": "AeternumVault__InsufficientBalance",      "inputs": [] },
-  { "type": "error", "name": "AeternumVault__InvalidAddress",           "inputs": [] },
-  { "type": "error", "name": "AeternumVault__InvalidAmount",            "inputs": [] },
-  { "type": "error", "name": "AeternumVault__InvalidBackupAddress",     "inputs": [] },
-  { "type": "error", "name": "AeternumVault__InvalidInactivityPeriod",  "inputs": [] },
-  { "type": "error", "name": "AeternumVault__MaxRecoveryAttemptsExceeded", "inputs": [] },
-  { "type": "error", "name": "AeternumVault__NotRegistered",            "inputs": [] },
-  { "type": "error", "name": "AeternumVault__TransferFailed",           "inputs": [] },
-  { "type": "error", "name": "AeternumVault__WalletAbandoned",          "inputs": [] },
-  { "type": "error", "name": "ReentrancyGuardReentrantCall",            "inputs": [] }
+  {
+    "type": "event",
+    "name": "ActivityPinged",
+    "inputs": [
+      {
+        "name": "wallet",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "timestamp",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "BackupAddressUpdated",
+    "inputs": [
+      {
+        "name": "wallet",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "newBackupAddress",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "Deposited",
+    "inputs": [
+      {
+        "name": "wallet",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "amount",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "InactivityPeriodUpdated",
+    "inputs": [
+      {
+        "name": "wallet",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "newPeriod",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "RecoveryAbandoned",
+    "inputs": [
+      {
+        "name": "wallet",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "backupAddress",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "balance",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "RecoveryCancelled",
+    "inputs": [
+      {
+        "name": "wallet",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "refundAmount",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "RecoveryExecuted",
+    "inputs": [
+      {
+        "name": "wallet",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "backupAddress",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "amount",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "RecoveryFailed",
+    "inputs": [
+      {
+        "name": "wallet",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "backupAddress",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "amount",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "RecoveryRegistered",
+    "inputs": [
+      {
+        "name": "wallet",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "backupAddress",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "inactivityPeriod",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "Sent",
+    "inputs": [
+      {
+        "name": "wallet",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "to",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "amount",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "Withdrawn",
+    "inputs": [
+      {
+        "name": "wallet",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "amount",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "error",
+    "name": "AeternumVault__AlreadyRegistered",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "AeternumVault__DirectTransferNotAllowed",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "AeternumVault__InsufficientBalance",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "AeternumVault__InvalidAddress",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "AeternumVault__InvalidAmount",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "AeternumVault__InvalidBackupAddress",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "AeternumVault__InvalidInactivityPeriod",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "AeternumVault__MaxRecoveryAttemptsExceeded",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "AeternumVault__NotRegistered",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "AeternumVault__TransferFailed",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "AeternumVault__WalletAbandoned",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "ReentrancyGuardReentrantCall",
+    "inputs": []
+  }
 ] as const;
