@@ -28,7 +28,7 @@ export type ParsedVaultEvent = ReturnType<
   typeof parseEventLogs<typeof AETERNUM_VAULT_ABI>
 >[number]
 
-function getDeploymentFromBlock(chainId: number): bigint | undefined {
+export function getDeploymentFromBlock(chainId: number): bigint | undefined {
   if (chainId === CHAIN_IDS.SEPOLIA) {
     const block = process.env.NEXT_PUBLIC_SEPOLIA_DEPLOYMENT_BLOCK
     if (block) return BigInt(block)
