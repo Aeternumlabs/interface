@@ -25,6 +25,7 @@ import { useEffect } from 'react'
 import { getVaultAddress }                 from '@/lib/contracts'
 import { AETERNUM_VAULT_ABI }              from '@/lib/abi'
 import { fetchIndexer }                    from '@/lib/indexer'
+import { getDeploymentFromBlock }          from '@/lib/eventLogs'
 import { GET_VAULT_TRANSACTIONS }          from '@/graphql/queries'
 import { EVENTS_POLL_INTERVAL_MS, TRANSACTION_PAGE_SIZE } from '@/lib/constants'
 import type { TransactionEvent, TransactionType } from '@/types'
@@ -100,14 +101,19 @@ async function fetchFromBlockchain(
   publicClient:    NonNullable<ReturnType<typeof usePublicClient>>,
   contractAddress: `0x${string}`,
   walletAddress:   `0x${string}`,
+  chainId:         number,
   limit:           number = TRANSACTION_PAGE_SIZE,
 ): Promise<TransactionEvent[]> {
 
   // Clamp fromBlock to the most recent FALLBACK_BLOCK_RANGE blocks
   const latestBlock = await publicClient.getBlockNumber()
-  const fromBlock   = latestBlock > FALLBACK_BLOCK_RANGE
+  const rangeStart  = latestBlock > FALLBACK_BLOCK_RANGE
     ? latestBlock - FALLBACK_BLOCK_RANGE
     : 0n
+  const deployment  = getDeploymentFromBlock(chainId)
+  const fromBlock   = deployment !== undefined && deployment > rangeStart
+    ? deployment
+    : rangeStart
 
   // Single getLogs call — ABI decode handles all event types at once
   const rawLogs = await publicClient.getLogs({
@@ -228,9 +234,9 @@ export function useVaultTransactions(limit?: number): UseVaultTransactionsReturn
   // Clear cached data when wallet disconnects to revert UI to pre-connected state
   useEffect(() => {
     if (!isConnected) {
-      queryClient.removeQueries({ queryKey: ['vaultTransactions', address, chainId, limit] })
+      queryClient.removeQueries({ queryKey: ['vaultTransactions', address, chainId, contractAddress, limit] })
     }
-  }, [isConnected, address, chainId, limit, queryClient])
+  }, [isConnected, address, chainId, contractAddress, limit, queryClient])
 
   const {
     data,
@@ -241,7 +247,7 @@ export function useVaultTransactions(limit?: number): UseVaultTransactionsReturn
     hasNextPage,
     isFetchingNextPage,
   } = useInfiniteQuery<PageData>({
-    queryKey: ['vaultTransactions', address, chainId, limit],
+    queryKey: ['vaultTransactions', address, chainId, contractAddress, limit],
     
     queryFn: async ({ pageParam }) => {
       if (!address) return { items: [], endCursor: null, hasNextPage: false, fallback: false }
@@ -294,7 +300,7 @@ export function useVaultTransactions(limit?: number): UseVaultTransactionsReturn
         return { items: [], endCursor: null, hasNextPage: false, fallback: true }
       }
 
-      const events = await fetchFromBlockchain(publicClient, contractAddress, address, pageSize)
+      const events = await fetchFromBlockchain(publicClient, contractAddress, address, chainId, pageSize)
       // Fallback doesn't support pagination - return single page with no next cursor
       return { items: events, endCursor: null, hasNextPage: false, fallback: true }
     },
