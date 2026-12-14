@@ -9,9 +9,10 @@
  *   Not connected          → null (Header already shows "Connect wallet")
  *   Connected, loading     → three ghost pill placeholders
  *   Connected, unregistered → <RegisterButton /> (single full-width pill)
- *   Connected, registered  → <VaultActions />   (Deposit | Send | Ping)
+ *   Connected, registered or abandoned
+ *     → <VaultActions /> (Deposit | Send | Ping)
  *
- * The switch is driven entirely by useIsRegistered() — no props needed.
+ * The switch is driven by useIsRegistered() and the current vault config.
  * Modal state is fully self-contained inside each individual button.
  */
 
@@ -48,9 +49,13 @@ function ActionRowSkeleton() {
 
 interface ActionButtonRowProps {
   className?: string
+  isAbandoned?: boolean
 }
 
-export function ActionButtonRow({ className }: ActionButtonRowProps) {
+export function ActionButtonRow({
+  className,
+  isAbandoned = false,
+}: ActionButtonRowProps) {
   const { isConnected }              = useAccount()
   const { isRegistered, isLoading }  = useIsRegistered()
 
@@ -69,10 +74,10 @@ export function ActionButtonRow({ className }: ActionButtonRowProps) {
 
   return (
     <div className={className}>
-      {isRegistered
-        // State 3 — registered: Deposit | Send | Ping
+      {isRegistered || isAbandoned
+        // Registered or abandoned vault: Deposit | Send | Ping
         ? <VaultActions />
-        // State 2 — unregistered: single Register button
+        // Unregistered vault: single Register button
         : <RegisterButton />
       }
     </div>
