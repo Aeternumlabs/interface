@@ -71,7 +71,10 @@ export function BalanceCard({ className }: BalanceCardProps) {
 
       {/* Bottom row: action buttons */}
       {/* Separated from the info row by a consistent top margin      */}
-      <ActionButtonRow className="mt-5" />
+      <ActionButtonRow
+        className="mt-5"
+        isAbandoned={config?.isAbandoned}
+      />
     </div>
   )
 }
