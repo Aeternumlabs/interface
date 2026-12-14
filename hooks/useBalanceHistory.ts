@@ -13,6 +13,7 @@ import { usePublicClient, useAccount, useChainId } from 'wagmi'
 import { getVaultAddress } from '@/lib/contracts'
 import { AETERNUM_VAULT_ABI } from '@/lib/abi'
 import { fetchIndexer } from '@/lib/indexer'
+import { getDeploymentFromBlock } from '@/lib/eventLogs'
 import { GET_VAULT_BALANCE_EVENTS } from '@/graphql/queries'
 import { useEthPrice } from './useEthPrice'
 import { weiToEthNumber } from '@/lib/utils'
@@ -50,13 +51,18 @@ async function fetchBalanceEventsFromBlockchain(
   publicClient:    NonNullable<ReturnType<typeof usePublicClient>>,
   contractAddress: `0x${string}`,
   walletAddress:   `0x${string}`,
+  chainId:         number,
 ): Promise<GraphQLBalanceEvent[]> {
 
   // Clamp fromBlock to the most recent FALLBACK_BLOCK_RANGE blocks
   const latestBlock = await publicClient.getBlockNumber()
-  const fromBlock   = latestBlock > FALLBACK_BLOCK_RANGE
+  const rangeStart  = latestBlock > FALLBACK_BLOCK_RANGE
     ? latestBlock - FALLBACK_BLOCK_RANGE
     : 0n
+  const deployment  = getDeploymentFromBlock(chainId)
+  const fromBlock   = deployment !== undefined && deployment > rangeStart
+    ? deployment
+    : rangeStart
 
   // Single getLogs call — ABI decode handles all event types at once
   const rawLogs = await publicClient.getLogs({
@@ -142,13 +148,13 @@ export function useBalanceHistory(timeRange: TimeRange): UseBalanceHistoryReturn
   // Clear cached data when wallet disconnects to revert UI to pre-connected state
   useEffect(() => {
     if (!isConnected) {
-      queryClient.removeQueries({ queryKey: ['balanceHistory', address, chainId] })
+      queryClient.removeQueries({ queryKey: ['balanceHistory', address, chainId, contractAddress] })
     }
-  }, [isConnected, address, chainId, queryClient])
+  }, [isConnected, address, chainId, contractAddress, queryClient])
 
   // --- Layer 1: Fetch events and reconstruct chronological balance
   const { data: rawPoints, dataUpdatedAt, isLoading, isError } = useQuery<RawBalancePoint[]>({
-    queryKey: ['balanceHistory', address, chainId],
+    queryKey: ['balanceHistory', address, chainId, contractAddress],
 
     queryFn: async (): Promise<RawBalancePoint[]> => {
       if (!address) return []
@@ -220,7 +226,7 @@ export function useBalanceHistory(timeRange: TimeRange): UseBalanceHistoryReturn
         return []
       }
 
-      const events = await fetchBalanceEventsFromBlockchain(publicClient, contractAddress, address)
+      const events = await fetchBalanceEventsFromBlockchain(publicClient, contractAddress, address, chainId)
       if (events.length === 0) return []
 
       // Sort chronologically by block and log index
