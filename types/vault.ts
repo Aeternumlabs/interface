@@ -39,10 +39,10 @@ export type VaultStatus = 'unregistered' | 'active' | 'abandoned' | 'loading'
 
 /**
  * Controls the toggle in BalanceCard between the Register button
- * and the Deposit / Send / Ping trio.
+ * and the Deposit / Send / Ping trio for registered or abandoned vaults.
  *
  * register  → vault unregistered, show single Register button
- * actions   → vault registered, show Deposit + Send + Ping
+ * actions   → vault registered or abandoned, show Deposit + Send + Ping
  */
 export type ActionButtonState = 'register' | 'actions'
 
